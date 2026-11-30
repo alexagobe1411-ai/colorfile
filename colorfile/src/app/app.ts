@@ -1,7 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './pages/home/footer/footer.component';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [RouterOutlet, FooterComponent, RouterLink],
@@ -11,5 +11,6 @@ import { RouterLink } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('colorfile');
+  protected readonly router = inject(Router); 
 }
 

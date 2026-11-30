@@ -1,17 +1,18 @@
 <nav>
-  @if(true) {
-    <a class="home-button cf-button" type="button" routerLink="/">
-      Volver a Home
-    </a>
-  }
+@if (router.url !== '/') {
+  <a class="home-button cf-button" routerLink="/">
+    Volver a Home
+  </a>
+}
+  
   <div>
     <a routerLink="login" class="cf-button">Iniciar sesión</a>
     <a routerLink="favorites" class="cf-button">Favoritos</a>
   </div>
 </nav>
 
-<main class="flex flex-col min-h-screen max-w-screen">
-  <div class="flex-grow">
+<main>
+  <div class="page-content">
     <router-outlet />
   </div>
 

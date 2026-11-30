@@ -5,24 +5,13 @@ import { LoginComponent } from './pages/login/login.component';
 import { FavoritesComponent } from './pages/favorites/favorites.component';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: HomeComponent
-  },
-  {
-    path: 'palette',
-    component: PaletteComponent
-  },
-  {
-    path: 'login',
-    component: LoginComponent
-  },
-   {
-    path: 'favorites',
-    component: FavoritesComponent
-  },
+  { path: '', component: HomeComponent },
+  { path: 'palette', component: PaletteComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'favorites', component: FavoritesComponent },
   {
     path: '**',
-    redirectTo: ''
-  }
+    loadComponent: () =>
+      import('./pages/404/404').then((m) => m.NotFoundComponent),
+  },
 ];
